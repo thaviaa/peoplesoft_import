@@ -38,7 +38,7 @@ gs.info('Run as: ' + admin.getValue('name') + ' (' + admin.getValue('user_name')
 var jobs = [
  {
   "order": 1,
-  "name": "269768 - 1 Confirm root cause (before cleanup)",
+  "name": "1 - 269768 - Confirm root cause (before cleanup)",
   "day": "DAY1",
   "time": "17:30:00",
   "active": true,
@@ -46,7 +46,7 @@ var jobs = [
  },
  {
   "order": 2,
-  "name": "269768 - 2 PS cleanup - REPORT (full)",
+  "name": "2 - 269768 - PS cleanup - REPORT (full)",
   "day": "DAY1",
   "time": "17:45:00",
   "active": true,
@@ -54,7 +54,7 @@ var jobs = [
  },
  {
   "order": 3,
-  "name": "269768 - 3 PS cleanup - EXECUTE (full)",
+  "name": "3 - 269768 - PS cleanup - EXECUTE (full)",
   "day": "DAY2",
   "time": "21:00:00",
   "active": false,
@@ -62,7 +62,7 @@ var jobs = [
  },
  {
   "order": 4,
-  "name": "269768 - 4 Confirm root cause (after cleanup)",
+  "name": "4 - 269768 - Confirm root cause (after cleanup)",
   "day": "DAY2",
   "time": "23:30:00",
   "active": false,
@@ -70,7 +70,7 @@ var jobs = [
  },
  {
   "order": 5,
-  "name": "269768 - 5 Validate import run (after 01:00 import)",
+  "name": "5 - 269768 - Validate import run (after 01:00 import)",
   "day": "DAY3",
   "time": "03:00:00",
   "active": false,
@@ -78,7 +78,7 @@ var jobs = [
  },
  {
   "order": 6,
-  "name": "269768 - 6 Confirm root cause (after re-import)",
+  "name": "6 - 269768 - Confirm root cause (after re-import)",
   "day": "DAY3",
   "time": "03:15:00",
   "active": false,
