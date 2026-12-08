@@ -109,19 +109,23 @@ Do **after** the fix is verified, so the next import doesn't recreate them. See 
 
 ## 9. Nightly schedule (prod)
 
-System Import Sets → Administration → **Scheduled Data Imports**. First filter on Data source = Peoplesoft import; edit an existing schedule rather than adding a second.
+The nightly job already exists: Scheduled Data Import **MECK Employee Location Update** (PeopleSoft Integration scope).
+It uses data source Peoplesoft import and runs all three maps in order (Location 100, Business Unit 200, Employee 300),
+so committing the 269768 update set changes what it does. **No new schedule is needed; do not create a second one.**
 
-| Field | Value |
+Verify in prod:
+
+| Field | Expected |
 |---|---|
-| Name | PeopleSoft employee import – nightly |
-| Data source | Peoplesoft import |
-| Run | Daily, 02:00 (after the nightly Entra sync) |
-| Run as | Integration/service account with admin role (or `admin`), not a named person |
 | Active | true |
+| Run | Daily, 01:00 |
+| Run as | System Administrator |
+| Data source | Peoplesoft import |
 
-All active transform maps on the import set table run automatically in order (Location 100, Business Unit 200, Employee 300).
-Confirm the schedule is captured in the update set; if not, create it in prod after committing.
-Run the cleanup script once in prod before or soon after the first nightly run, then check the next morning with `validate_import_run.js` (0 inserted, 0 errors).
+Run the cleanup script once in prod before or soon after the first nightly run, then check the next morning with
+`validate_import_run.js` (0 inserted, 0 errors).
+
+In Test, deactivate the job while QA runs the test plan, so imports run only when QA starts them; reactivate after sign-off.
 
 ## Rollback
 
