@@ -40,7 +40,7 @@ QA has the admin role. Run every script in **Scripts - Background** with scope s
 | [`cleanup/remove_ps_blank_userid_users.js`](../cleanup/remove_ps_blank_userid_users.js) | TC-10 to TC-14 |
 | [`diagnostics/bucket_duplicates.js`](../diagnostics/bucket_duplicates.js) | Baseline (optional) |
 
-**Optional: On Demand jobs.** Run [`servicenow/create_test_jobs.js`](../servicenow/create_test_jobs.js) once (Global). It creates three On Demand scheduled jobs: *269768 - Confirm root cause*, *269768 - Validate import run* and *269768 - PS cleanup* (defaults to report mode, all users). Open a job → **Execute Now**; read output in System Logs → Script Log Statements. Before executing the cleanup job, edit `MODE` / `MAX_USERS` / `MANUAL_MAP` at the top of its script.
+**Optional: scheduled test jobs.** Run [`servicenow/create_test_jobs.js`](../servicenow/create_test_jobs.js) once (Global). It creates six Run Once jobs, run as System Administrator, in sequence: 1 baseline (17:30) and 2 cleanup report (17:45) on day 1, active; 3 cleanup execute (21:00), 4 root cause after cleanup (23:30) on day 2, and 5 validate import (03:00), 6 root cause after re-import (03:15) on day 3, inactive until job 2's report is reviewed. The existing 01:00 import (MECK Employee Location Update) must be active for jobs 5-6. Output: System Logs → Script Log Statements.
 
 ## Baseline (before committing the update sets)
 
