@@ -40,6 +40,8 @@ QA has the admin role. Run every script in **Scripts - Background** with scope s
 | [`cleanup/remove_ps_blank_userid_users.js`](../cleanup/remove_ps_blank_userid_users.js) | TC-10 to TC-14 |
 | [`diagnostics/bucket_duplicates.js`](../diagnostics/bucket_duplicates.js) | Baseline (optional) |
 
+**Optional: On Demand jobs.** Run [`servicenow/create_test_jobs.js`](../servicenow/create_test_jobs.js) once (Global). It creates three On Demand scheduled jobs: *269768 - Confirm root cause*, *269768 - Validate import run* and *269768 - PS cleanup* (defaults to report mode, all users). Open a job → **Execute Now**; read output in System Logs → Script Log Statements. Before executing the cleanup job, edit `MODE` / `MAX_USERS` / `MANUAL_MAP` at the top of its script.
+
 ## Baseline (before committing the update sets)
 
 Record these counts in Test first; later test cases compare against them. Dev numbers are shown for reference only, Test will differ.
