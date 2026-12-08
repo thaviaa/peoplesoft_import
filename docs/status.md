@@ -46,6 +46,7 @@ QA test plan for the Test environment (17 test cases): [qa-test-plan.md](qa-test
 2026-12-08: 269768 transform update set committed; config check 7/7 PASS. Data source Test Load OK.
 Baseline (confirm_root_cause.js): Employee IDs on 2+ users 241; Employee ID but blank User ID 3,171; active users with no Employee ID 869.
 Existing nightly job: Scheduled Data Import "MECK Employee Location Update" (daily 01:00, run as System Administrator, data source Peoplesoft import, all 3 maps). Reuse it in prod; no new schedule.
+Test jobs created 2026-12-08 (create_test_jobs.js, run as System Administrator): 1 root cause 12/8 17:30, 2 cleanup REPORT 12/8 17:45 (active); 3 cleanup EXECUTE 12/9 21:00, 4 root cause 12/9 23:30, 5 validate import 12/10 03:00, 6 root cause 12/10 03:15 (inactive until job 2 report is reviewed).
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
