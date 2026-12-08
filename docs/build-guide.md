@@ -127,6 +127,25 @@ Run the cleanup script once in prod before or soon after the first nightly run, 
 
 In Test, deactivate the job while QA runs the test plan, so imports run only when QA starts them; reactivate after sign-off.
 
+## 10. Prod cleanup, run overnight
+
+During the day: XML backup of `user_nameISEMPTY^u_employee_idISNOTEMPTY`; report mode with `MANUAL_MAP = {}`; add confirmed
+pairs using **prod** sys_ids; test batch `MAX_USERS = 25` and spot-check a merge.
+
+Full run as a one-time Scheduled Job (System Definition → Scheduled Jobs → New → Automatically run a script of your choosing),
+created directly in prod, **not** in the 269768 update set:
+
+| Field | Value |
+|---|---|
+| Name | 269768 – PS blank User ID cleanup (one-time) |
+| Run | **Once** (never recurring) |
+| Time | 21:00, so it finishes before the 01:00 import |
+| Run as | System Administrator |
+| Script | `cleanup/remove_ps_blank_userid_users.js` with `MODE = 'execute'`, `MAX_USERS = 0`, prod `MANUAL_MAP` |
+
+Next morning: summary in Script Log Statements (`PS copies`); `confirm_root_cause.js` (blank User ID = report's
+"has references" count); `validate_import_run.js` on the 01:00 import (0 inserted, 0 errors); delete or deactivate the job.
+
 ## Rollback
 
 Re-import the XML exported in step 0.4, or back out the update set. Re-enabling the original two coalesce fields restores prior behavior (including the defect).
