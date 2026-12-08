@@ -49,8 +49,10 @@ Run `confirm_root_cause.js` and fill in:
 | Metric | Dev (before fix) | Test baseline | Test after cleanup |
 | --- | --- | --- | --- |
 | Employee IDs on 2+ users | 224 | 241 | |
-| Users with Employee ID but blank User ID | 3,134 | 3,142 | |
-| Active users with User ID but no Employee ID | 848 | 996 | |
+| Users with Employee ID but blank User ID | 3,134 | 3,171 | |
+| Active users with User ID but no Employee ID | 848 | 869 | |
+
+Test baseline taken 2026-12-08 after the transform update set was committed, before any full import. (An earlier entry recorded 3,142 and 996 for the last two rows.)
 
 Also note 3–5 Employee IDs from `sys_user` that have two records (one with a blank User ID). Use them as spot-check users in TC-13.
 

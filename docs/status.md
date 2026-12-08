@@ -42,6 +42,10 @@ bucket_duplicates.js after cleanup (dev, 12:15 ET), duplicate names: sameEmpId 9
 
 QA test plan for the Test environment (17 test cases): [qa-test-plan.md](qa-test-plan.md)
 
+## Test environment (mecknctest)
+2026-12-08: 269768 transform update set committed; config check 7/7 PASS. Data source Test Load OK.
+Baseline (confirm_root_cause.js): Employee IDs on 2+ users 241; Employee ID but blank User ID 3,171; active users with no Employee ID 869.
+
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
 2. **Data source connection failing in dev** (blocks testing):
