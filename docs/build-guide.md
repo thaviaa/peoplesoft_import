@@ -107,6 +107,22 @@ Do **after** the fix is verified, so the next import doesn't recreate them. See 
 2. In prod, run `confirm_root_cause.js` before and after the first scheduled import.
 3. Attach before/after counts to the ADO defect.
 
+## 9. Nightly schedule (prod)
+
+System Import Sets → Administration → **Scheduled Data Imports**. First filter on Data source = Peoplesoft import; edit an existing schedule rather than adding a second.
+
+| Field | Value |
+|---|---|
+| Name | PeopleSoft employee import – nightly |
+| Data source | Peoplesoft import |
+| Run | Daily, 02:00 (after the nightly Entra sync) |
+| Run as | Integration/service account with admin role (or `admin`), not a named person |
+| Active | true |
+
+All active transform maps on the import set table run automatically in order (Location 100, Business Unit 200, Employee 300).
+Confirm the schedule is captured in the update set; if not, create it in prod after committing.
+Run the cleanup script once in prod before or soon after the first nightly run, then check the next morning with `validate_import_run.js` (0 inserted, 0 errors).
+
 ## Rollback
 
 Re-import the XML exported in step 0.4, or back out the update set. Re-enabling the original two coalesce fields restores prior behavior (including the defect).
