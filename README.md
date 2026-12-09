@@ -55,7 +55,8 @@ transform/
 servicenow/
   DuplicateUserUtil.js       Script Include behind the Entra duplicate report filter
   create_report_source.js    Creates the "Entra duplicate users" predefined condition (Report Source)
-  create_test_jobs.js        Creates On Demand scheduled jobs for the test-case scripts
+  create_test_jobs.js        Creates the sequenced Run Once jobs for the test-case scripts
+  reschedule_test_jobs.js    Moves jobs 3-6 to business hours and adds an import run (Test)
 cleanup/
   remove_ps_blank_userid_users.js  Re-point refs to Entra user, then delete PS blank-User-ID copies
 diagnostics/                 Background scripts (read-only)
