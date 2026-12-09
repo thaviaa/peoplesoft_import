@@ -48,6 +48,11 @@ Baseline (confirm_root_cause.js): Employee IDs on 2+ users 241; Employee ID but 
 Existing nightly job: Scheduled Data Import "MECK Employee Location Update" (daily 01:00, run as System Administrator, data source Peoplesoft import, all 3 maps). Reuse it in prod; no new schedule.
 Test jobs created 2026-12-08 (create_test_jobs.js, run as System Administrator): 1 root cause 12/8 17:30, 2 cleanup REPORT 12/8 17:45 (active); 3 cleanup EXECUTE 12/9 21:00, 4 root cause 12/9 23:30, 5 validate import 12/10 03:00, 6 root cause 12/10 03:15 (inactive until job 2 report is reviewed).
 
+Test cleanup report (job 2, 12/8 17:48 ET): 3,171 PS copies = 102 matched + 0 conflict + 3,045 unmatched no refs + 24 review.
+Review of the 24 (12/9): merge 3 confirmed pairs (Demetrius Holmes, Chadwick Webster, Yolanda Brown; same sys_ids as dev) via MANUAL_MAP in job 3;
+keep 21 (5 different-person: Nicole Johnson, Donald Smith, Diana Carter, Emily Cook, Leslie Johnson; 16 with no Entra account).
+Expected after job 3: blank User ID = 21.
+
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
 2. **Data source connection failing in dev** (blocks testing):
