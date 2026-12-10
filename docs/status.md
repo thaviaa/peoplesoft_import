@@ -54,6 +54,10 @@ keep 21 (5 different-person: Nicole Johnson, Donald Smith, Diana Carter, Emily C
 Expected after job 3: blank User ID = 21.
 Job 3 executed in Test (12/9): users deleted 3,150 (105 merged + 3,045 empty), refs re-pointed 483, employee IDs copied 3, owned records deleted 3,233; 21 kept. Matches the report exactly.
 
+Test validation (12/10): job 4 (after cleanup) blank User ID 21, dup EMPLIDs 141; 01:00 import + job 6: blank User ID still 21 (nothing recreated); newest set 0 inserted / 0 errors.
+Finding: data source uses Batch Import (1,000), so each nightly run creates ~10 import sets; validate_import_run.js now reports on all sets in the run.
+Finding (separate item, pre-existing): the PS feed sends every employee 3 times (each set = 3 rows per EMPLID; ~9,700 employees, ~29,000 rows nightly). Check PS_MKSERVICENOW_VW with the PeopleSoft DBA.
+
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
 2. **Data source connection failing in dev** (blocks testing):
