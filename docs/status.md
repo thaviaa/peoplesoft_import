@@ -60,6 +60,7 @@ TC-13 PASS (12/10): Chadwick Webster merged, one user, copy deleted, references 
 TC-15 PASS (full run 12/10 01:00, 10 sets): 29,157 rows / 9,719 EMPLIDs, 0 inserted, 0 errors, 26 updated, 3,064 employees skipped (no matching user), no users created, no User ID/Email changes.
 Finding: data source uses Batch Import (1,000), so each nightly run creates ~10 import sets; validate_import_run.js now reports on all sets in the run.
 Finding (separate item, pre-existing): the PS feed sends every employee 3 times (each set = 3 rows per EMPLID; ~9,700 employees, ~29,000 rows nightly). Check PS_MKSERVICENOW_VW with the PeopleSoft DBA.
+TC-17 (12/10): Duplicate Report update set is NOT in Test yet. Only the transform update set is there (retrieved 11/13, committed 12/8). Next: find the update set holding DuplicateUserUtil / "Entra duplicate users" in dev, mark it Complete, retrieve, preview and commit it in Test, then compare the script count, list count and visualization count.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
