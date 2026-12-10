@@ -55,6 +55,7 @@ Expected after job 3: blank User ID = 21.
 Job 3 executed in Test (12/9): users deleted 3,150 (105 merged + 3,045 empty), refs re-pointed 483, employee IDs copied 3, owned records deleted 3,233; 21 kept. Matches the report exactly.
 
 Test validation (12/10): job 4 (after cleanup) blank User ID 21, dup EMPLIDs 141; 01:00 import + job 6: blank User ID still 21 (nothing recreated); newest set 0 inserted / 0 errors.
+TC-16 (12/10): Transform History for ISET0060616-0625, all three maps, Errors = 0.
 TC-13 PASS (12/10): Chadwick Webster merged, one user, copy deleted, references moved.
 TC-15 PASS (full run 12/10 01:00, 10 sets): 29,157 rows / 9,719 EMPLIDs, 0 inserted, 0 errors, 26 updated, 3,064 employees skipped (no matching user), no users created, no User ID/Email changes.
 Finding: data source uses Batch Import (1,000), so each nightly run creates ~10 import sets; validate_import_run.js now reports on all sets in the run.
