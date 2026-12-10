@@ -7,7 +7,7 @@ Two update sets, both Complete in dev and committed in Test:
 | # | Update set | Scope | What it does |
 |---|---|---|---|
 | 1 | MECK - AT - 269768 - Duplicate sys_user records created by PeopleSoft user impor(t) | PeopleSoft Integration | Transform fix (sys_id coalesce, update-only onBefore, names from PeopleSoft) |
-| 2 | MECK - AT - 269768 - Duplicate Report | Global | DuplicateUserUtil + Report Source "Entra duplicate users" (+ visualization if captured) |
+| 2 | MECK - AT - 269768 - Duplicate Report | Global | DuplicateUserUtil + Report Source "Entra duplicate users" + visualization |
 
 The cleanup is **not** in an update set. It runs once in prod as a one-time scheduled job.
 
