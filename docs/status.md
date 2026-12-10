@@ -52,6 +52,7 @@ Test cleanup report (job 2, 12/8 17:48 ET): 3,171 PS copies = 102 matched + 0 co
 Review of the 24 (12/9): merge 3 confirmed pairs (Demetrius Holmes, Chadwick Webster, Yolanda Brown; same sys_ids as dev) via MANUAL_MAP in job 3;
 keep 21 (5 different-person: Nicole Johnson, Donald Smith, Diana Carter, Emily Cook, Leslie Johnson; 16 with no Entra account).
 Expected after job 3: blank User ID = 21.
+Job 3 executed in Test (12/9): users deleted 3,150 (105 merged + 3,045 empty), refs re-pointed 483, employee IDs copied 3, owned records deleted 3,233; 21 kept. Matches the report exactly.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
