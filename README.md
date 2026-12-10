@@ -40,6 +40,7 @@ PeopleSoft owns names because it carries the preferred first name (`u_pref_first
 ```
 docs/
   status.md                  Current status, open items, handoff
+  prod-runbook.md            Prod promotion steps (update sets, cleanup job, next-morning checks)
   ado-269768-update.md       Progress update posted to ADO 269768
   qa-test-plan.md            QA test plan for the Test environment (TC-01 to TC-17)
   qa-test-cases-ado.csv      Same test cases in Azure Test Plans CSV import format
