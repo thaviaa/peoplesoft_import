@@ -65,6 +65,9 @@ Lookup (12/10, diagnostics/find_duplicate_report.js): Script Include and Report 
 Rebuilt in dev (12/10) with servicenow/build_duplicate_report.js: update set 6277c28287059f10ed71ff38dabb3505, Script Include DuplicateUserUtil 3e77c28287059f10ed71ff38dabb350b, Report Source 8f77868287059f10ed71ff38dabb35de; both captured; getEntraDuplicateIds() = 357 users in dev. Next: visualization, mark Complete, move to Test, TC-17.
 Committed to Test (12/10): Script Include OK (active), Report Source OK; script count 357 = list-filter count 357. List UI shows 357 (matches). Visualization included in the update set. TC-17 PASS; QA signed off (12/10). Prod steps: docs/prod-runbook.md.
 
+## Prod (mecknc)
+Cleanup job created 12/10 13:23 with servicenow/create_prod_cleanup_job.js: "1 - 269768 - PS blank User ID cleanup (one-time)" (fcb49ec6c3415b10828b8dd9d0013128), runs once 12/10 21:00, System Administrator, execute, MAX_USERS=0; all 3 MANUAL_MAP pairs valid in prod; captured in Default. First fixed import: 12/11 01:00 (MECK Employee Location Update). Next morning: runbook steps 15-20.
+
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
 2. **Data source connection failing in dev** (blocks testing):
