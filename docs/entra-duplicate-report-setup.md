@@ -1,5 +1,10 @@
 # Setup: "Entra duplicate users" report in ServiceNow
 
+**Quick build (recommended):** run [`servicenow/build_duplicate_report.js`](../servicenow/build_duplicate_report.js) once in dev
+(Scripts - Background, Global). It creates update set "MECK - AT - 269768 - Duplicate Report", makes it current,
+and builds the Script Include (step 1) and Report Source (step 3b.1) in it. Then build only the visualization (3b, steps 2-5),
+and mark the update set Complete.
+
 Native reports can't filter on COUNT > 1, so the report uses a Script Include
 exposed as a Dynamic Filter Option. Build in **dev, Global scope**, in an update set.
 
