@@ -49,8 +49,11 @@ The cleanup is **not** in an update set. It runs once in prod as a one-time sche
 
 ### E. Schedule the cleanup (run overnight)
 
-13. System Definition → Scheduled Jobs → New → Automatically run a script of your choosing. Created directly in prod,
-    not in an update set.
+13. **Recommended:** run `servicenow/create_prod_cleanup_job.js` in Scripts - Background (Global, current update set = Default).
+    It creates the job below with the cleanup script embedded (execute mode, 3 pairs), so nothing is edited by hand, and
+    stops without changes if a pair is invalid in prod, the time is past, or the update set isn't Default.
+    Manual alternative: System Definition → Scheduled Jobs → New → Automatically run a script of your choosing,
+    created directly in prod, not in an update set.
 
 | Field | Value |
 |---|---|
