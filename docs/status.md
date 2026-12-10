@@ -63,7 +63,7 @@ Finding (separate item, pre-existing): the PS feed sends every employee 3 times 
 TC-17 (12/10): Duplicate Report update set is NOT in Test yet. Only the transform update set is there (retrieved 11/13, committed 12/8). Next: find the update set holding DuplicateUserUtil / "Entra duplicate users" in dev, mark it Complete, retrieve, preview and commit it in Test, then compare the script count, list count and visualization count.
 Lookup (12/10, diagnostics/find_duplicate_report.js): Script Include and Report Source are not in meckncdev, mecknctest or mecknc, and no delete records exist. They were verified in dev on 10/29 (353 records), so dev was most likely cloned over since. Rebuild in dev in update set "MECK - AT - 269768 - Duplicate Report" (Global), using docs/entra-duplicate-report-setup.md.
 Rebuilt in dev (12/10) with servicenow/build_duplicate_report.js: update set 6277c28287059f10ed71ff38dabb3505, Script Include DuplicateUserUtil 3e77c28287059f10ed71ff38dabb350b, Report Source 8f77868287059f10ed71ff38dabb35de; both captured; getEntraDuplicateIds() = 357 users in dev. Next: visualization, mark Complete, move to Test, TC-17.
-Committed to Test (12/10): Script Include OK (active), Report Source OK; script count 357 = list-filter count 357. TC-17 pending list UI + visualization check.
+Committed to Test (12/10): Script Include OK (active), Report Source OK; script count 357 = list-filter count 357. List UI shows 357 (matches). TC-17 pending visualization check only.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
