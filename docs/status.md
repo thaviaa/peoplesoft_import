@@ -109,6 +109,12 @@ Same Employee ID merge in prod (12/11 ~11:05, batch 3, cleanup/merge_same_emplid
   List "Group by Employee Id" reconciled (diagnostics/emplid_groupby_reconcile.js): 62 groups with 2+ users = the same 62, 0 involve an
     empty-User-ID record. (empty) Employee ID group = 2,501 users (service accounts/vendors/contractors, not duplicates).
   Retired records: keep inactive + locked out (no delete/archive) for audit history and to prevent Entra re-provisioning duplicates.
+Batch 4 EXECUTED 12/11 ~11:32 as System Administrator (cleanup/tidy_inactive_emplid.js via servicenow/create_tidy_emplid_job.js):
+  all-inactive same Employee ID groups=49, Employee ID cleared on 52 extra copies (keeper = latest login), placeholder IDs
+  (na, n/a, Non-Em, C00000) cleared on 11 records. Skipped 9 held IDs (101785, 126486, 128645, 133336, 133894, 135853, 136446,
+  137125, 138702). Undo list: cleanup/logs/batch4_restore.txt.
+  Ran with the first keeper rule: in 4 groups (120943, 133762, 134320, 134327) the hex-prefixed copy kept the ID ->
+  fix-up cleanup/swap_emplid_keeper.js / servicenow/create_swap_emplid_job.js moves it to the clean User ID record.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
