@@ -115,6 +115,10 @@ Batch 4 EXECUTED 12/11 ~11:32 as System Administrator (cleanup/tidy_inactive_emp
   137125, 138702). Undo list: cleanup/logs/batch4_restore.txt.
   Ran with the first keeper rule: in 4 groups (120943, 133762, 134320, 134327) the hex-prefixed copy kept the ID ->
   fix-up cleanup/swap_emplid_keeper.js / servicenow/create_swap_emplid_job.js moves it to the clean User ID record.
+  Fix-up EXECUTED 12/11 11:35 as System Administrator (job 5): swaps done=4 (skrakker, Kayla.Bailey, Amy.Connick, Rita.Grimmig now hold
+    the Employee ID; hex copies cleared). Job 4 also re-ran once: groups=0, cleared=0 (confirms no all-inactive duplicates left).
+  Remaining same Employee ID duplicates: 9, all held for Identity (6 ONE_ACTIVE name-mismatch pairs; Nicholas Parker, Octavia Moore,
+    Delilah Montalvo). Set jobs 2-5 Active=false.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
