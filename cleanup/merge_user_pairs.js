@@ -190,7 +190,7 @@ PAIRS.forEach(function (p, i) {
     if (p.keep === 'a' || p.keep === 'b') {
         var kRec = p.keep === 'a' ? a : b, oRec = p.keep === 'a' ? b : a;
         var lk = kRec.getValue('last_login_time') || '', lo = oRec.getValue('last_login_time') || '';
-        if (lo && lo > lk) {
+        if (lo && lo > lk && oRec.getValue('active') == '1') {   // an already-inactive old account can't be the one they sign in with
             loginRisk = true;
             lines.push('   WARNING: the record to retire (' + oRec.getValue('user_name') + ') has the more recent login. The user may sign in with it.' +
                 ' Not merged until confirmed: set keep to the other letter, or add force: true.');
