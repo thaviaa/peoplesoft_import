@@ -92,6 +92,11 @@ Active users with empty User ID in prod (12/11, diagnostics/blank_userid_active_
     DanielleM.Jones, Jennifer.Williams1, Kimberly.Scott2, Michael.Barbour2), REVIEW 6 (PS copies, different EMPLID: different people, keep),
     NONE 19 (15 PS copies with no Entra account: keep; Jannicia Austin, Mariza Rivera, Tv Washington, osucha: manual lookup).
   cleanup/merge_import_created_users.js: 146 pairs, delete the fake record, keep the real user. merge() now only touches fields that reference the old record.
+  EXECUTED 12/11 ~10:36 as System Administrator (one-time job, servicenow/create_merge_job.js; Execute Now + scheduled start ran concurrently,
+    harmless: one run merged 103 / 5,690 refs, the other the remaining 43). Verified (diagnostics/verify_import_merge.js): 146/146, 0 fake records left,
+    0 real users missing, 0 references to fakes. Active users with empty User ID: 171 -> 25 (21 PS copies kept + Jannicia Austin, Mariza Rivera,
+    Tv Washington, osucha for manual lookup). Duane Shepherd received ITS Security - Operations Center via merge (confirm).
+  Root cause to fix: the asset import run 2025-11-26 10:29 has assigned_to choice action = create; set to ignore/reject.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
 ## Open items
