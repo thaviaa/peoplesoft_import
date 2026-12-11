@@ -24,7 +24,6 @@ var SAMPLE_REFS = 8;      // reference tables to show per record in the report
 var PAIRS = [
     // PeopleSoft-created (created by admin ~01:00, no email): keep the Entra record (b), delete a
     { name: 'Corinna Nikodem',  a: '5a843bcec3764710828b8dd9d0013195', b: 'c8ff0e309733995030aab2a3f153afeb', keep: 'b', retire: 'delete' },
-    { name: 'Nicholas Parker',  a: '0a7b1344c3b50b10828b8dd9d0013164', b: '523ee77fc3ed4710828b8dd9d001315a', keep: '', retire: 'delete' },   // HOLD: only the PeopleSoft record has ever signed in (7/25/2026); Entra UPN is Nicholas.Parker0229@mecktech.onmicrosoft.com. Identity to fix the UPN first
     { name: 'Sherrill Baucom',  a: '8e61bada938b8b500aae32d51bba10e0', b: '4ef19e309773995030aab2a3f153af1f', keep: 'b', retire: 'delete' },
     { name: 'Starasia Daniels', a: 'ec71361e938b8b500aae32d51bba1084', b: 'f19c3ac647637e1050edcb94116d430a', keep: 'b', retire: 'delete' },
 
