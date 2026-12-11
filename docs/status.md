@@ -119,6 +119,15 @@ Batch 4 EXECUTED 12/11 ~11:32 as System Administrator (cleanup/tidy_inactive_emp
     the Employee ID; hex copies cleared). Job 4 also re-ran once: groups=0, cleared=0 (confirms no all-inactive duplicates left).
   Remaining same Employee ID duplicates: 9, all held for Identity (6 ONE_ACTIVE name-mismatch pairs; Nicholas Parker, Octavia Moore,
     Delilah Montalvo). Set jobs 2-5 Active=false.
+Batch 6 EXECUTED 12/11 ~11:58 as System Administrator (cleanup/merge_batch6.js via servicenow/create_merge_job_batch6.js), based on
+  diagnostics/held_emplid_ps_check.js (PeopleSoft legal + preferred name): merged=2 (Joseph.Miapeh -> Benedict.Miapeh, Jaries.Thomas ->
+  Reese.Thomas; old accounts deactivated), refs re-pointed=6, groups/roles moved=0. Employee ID cleared on 4 inactive accounts not
+  confirmed by PeopleSoft: Brian.Mcilwain (133336), Jamil.Cortez (133894), Kirktoine.McCleave (101785), Alex.Campos (137125).
+  Undo list: cleanup/logs/batch6_restore.txt.
+  Remaining same Employee ID duplicates: 3, all two active Entra accounts (Identity): 126486 Nicholas Parker (keep Nicholas.Parker@ after
+  UPN fix), 135853 Octavia Moore (keep Octavia.Moore2@, PS email), 136446 Delilah Montalvo (keep Delilah.Montalvo@, PS email).
+  Flag to Identity: active accounts whose Employee ID is not in the PeopleSoft feed: Michael.Englehart@charlottenc.gov (never logged in),
+  Aubrey.Lipian (last login 08/2025). Old accounts deactivated in ServiceNow to disable in Entra: 10 (batch 1) + 78 (batch 3) + 2 (batch 6).
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
