@@ -8,7 +8,8 @@
  * and clear it on the other copies, so a rehire always matches one record in the
  * PeopleSoft import. Nothing else changes: no merge, no delete, records stay inactive.
  *
- * Keeper: latest last login; if nobody logged in, the most recently created record.
+ * Keeper: latest last login; if nobody logged in, a clean User ID over a 32-hex-prefixed one
+ *         (Entra deleted-object rename), then the most recently created record.
  * Placeholder IDs (non-numeric: na, n/a, Non-Em, C00000) are not real PeopleSoft IDs and are
  *          shared by different people: cleared on EVERY record (active or not) when
  *          CLEAR_PLACEHOLDERS = true. Nothing else changes on those records.
@@ -68,6 +69,8 @@ emps.forEach(function (e) {
     if (bad) { skipped.push(e + ' (' + bad + ')'); return; }
     recs.sort(function (x, y) {
         if (x.login != y.login) return x.login > y.login ? -1 : 1;
+        var hx = /^[0-9a-f]{32}/i.test(x.uid || ''), hy = /^[0-9a-f]{32}/i.test(y.uid || '');
+        if (hx != hy) return hx ? 1 : -1;   // prefer a clean User ID over a 32-hex-prefixed (Entra deleted) one
         return x.created > y.created ? -1 : 1;
     });
     t.groups++;
