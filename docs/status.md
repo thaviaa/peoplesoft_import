@@ -106,6 +106,9 @@ Same Employee ID merge in prod (12/11 ~11:05, batch 3, cleanup/merge_same_emplid
   Post-merge re-check (12/11 ~11:09, diagnostics/same_emplid_report.js): 141 -> 62 Employee IDs on 2+ users.
     ONE_ACTIVE 6 (exactly the 6 held pairs; all names differ), MULTI_ACTIVE 4 (Nicholas Parker, Octavia Moore, Delilah Montalvo,
     manual n/a records ridout/bailey/hamilton), ALL_INACTIVE 52 (people who left; no action needed, both records already inactive).
+  List "Group by Employee Id" reconciled (diagnostics/emplid_groupby_reconcile.js): 62 groups with 2+ users = the same 62, 0 involve an
+    empty-User-ID record. (empty) Employee ID group = 2,501 users (service accounts/vendors/contractors, not duplicates).
+  Retired records: keep inactive + locked out (no delete/archive) for audit history and to prevent Entra re-provisioning duplicates.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
