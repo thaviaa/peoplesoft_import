@@ -1,5 +1,6 @@
 /**
  * Background script (read-only)
+ * NOTE: superseded by duplicate_names_report.js (categorised, current data).
  * Finds sys_user names with more than `minCount` records and prints
  * a list URL showing only those users, grouped by name.
  */
