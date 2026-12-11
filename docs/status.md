@@ -103,6 +103,9 @@ Same Employee ID merge in prod (12/11 ~11:05, batch 3, cleanup/merge_same_emplid
   137125 Manuel/Alex Campos. MULTI_ACTIVE left: Octavia Moore, Delilah Montalvo (Identity), Nicholas Parker (hold), manual n/a records.
   Root cause to fix: the asset import run 2025-11-26 10:29 has assigned_to choice action = create; set to ignore/reject.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
+  Post-merge re-check (12/11 ~11:09, diagnostics/same_emplid_report.js): 141 -> 62 Employee IDs on 2+ users.
+    ONE_ACTIVE 6 (exactly the 6 held pairs; all names differ), MULTI_ACTIVE 4 (Nicholas Parker, Octavia Moore, Delilah Montalvo,
+    manual n/a records ridout/bailey/hamilton), ALL_INACTIVE 52 (people who left; no action needed, both records already inactive).
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
