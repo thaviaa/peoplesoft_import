@@ -76,6 +76,12 @@ Duplicate names report in prod (12/11, diagnostics/duplicate_names_report.js): 4
   FINDING: old transform also created users WITH a User ID (PS email -> user_name) when PS email didn't match Entra (name changes), created by admin ~01:00, email blank:
     Corinna.Arment (125162), Nicholas.Parker (126486), Sherrill.Butler (131219), Starasia.Daniels (137535) - all active; cbuchanan@cmlibrary.org (105995, inactive).
     Not targeted by the cleanup (has User ID). Ours to merge into the Entra user, not Identity's. Fix prevents new ones (no u_emailid->user_name map, update-only).
+Merged 13 confirmed duplicate pairs in prod (12/11, cleanup/merge_user_pairs.js; XML backup taken; verified 13/13 OK):
+  Deleted 3 PS-created: Corinna.Arment, Sherrill.Butler, Starasia.Daniels (kept Nikodem, Baucom, Lamison).
+  Deactivated + locked 10 Entra duplicates (refs/groups moved to kept record): Amore'.McCullough, can_harp@hotmail.com, Emmaniel.Burford,
+    Eric.Waldron2, Jass.Gaddy, Kandi.Peterson (kept Danielle.Peterson), Lacanya.Gangadi, Lissette.Ordonez2, Miriam.DeGodoyWarfield2, 137890@mecktech.onmicrosoft.com.
+  Identity to disable those 10 in Entra. HOLD Nicholas Parker: only the PS-created record has signed in; Identity to fix Entra UPN (Nicholas.Parker0229@mecktech.onmicrosoft.com) first.
+  Candi Harper: LibraryEmployees_ALL membership moved to Candi.Harper; remove if not wanted.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
 ## Open items
