@@ -9,11 +9,14 @@
  * PeopleSoft import. Nothing else changes: no merge, no delete, records stay inactive.
  *
  * Keeper: latest last login; if nobody logged in, the most recently created record.
- * Skipped: non-numeric Employee IDs (na, n/a, Non-Em, C00000): placeholders, not real IDs;
- *          any group with an active account or a record with an empty User ID.
+ * Placeholder IDs (non-numeric: na, n/a, Non-Em, C00000) are not real PeopleSoft IDs and are
+ *          shared by different people: cleared on EVERY record (active or not) when
+ *          CLEAR_PLACEHOLDERS = true. Nothing else changes on those records.
+ * Skipped: any real-ID group with an active account (held for Identity) or an empty User ID.
  * Execute logs a RESTORE list (sys_id=Employee ID) to undo.
  */
 var MODE = 'report';      // 'report' | 'execute'
+var CLEAR_PLACEHOLDERS = true;
 
 gs.info('Instance: ' + gs.getProperty('instance_name') + ' | MODE=' + MODE);
 var execute = MODE === 'execute';
@@ -26,9 +29,31 @@ ga.addHaving('COUNT', '>', '1');
 ga.query();
 while (ga.next()) emps.push(ga.getValue('u_employee_id'));
 
-var out = [], restore = [], skipped = [], t = { groups: 0, cleared: 0 };
+var out = [], restore = [], skipped = [], t = { groups: 0, cleared: 0, placeholders: 0 };
+function clear(id, e, needInactive) {
+    if (!execute) return ' | would clear';
+    var g = new GlideRecord('sys_user');
+    if (!g.get(id) || g.getValue('u_employee_id') != e || (needInactive && g.getValue('active') == '1')) return ' | SKIP (changed since query)';
+    g.setValue('u_employee_id', '');
+    g.update();
+    restore.push(id + '=' + e);
+    return ' | cleared';
+}
 emps.forEach(function (e) {
-    if (!/^\d+$/.test(e)) { skipped.push(e + ' (placeholder ID)'); return; }
+    if (!/^\d+$/.test(e)) {
+        if (!CLEAR_PLACEHOLDERS) { skipped.push(e + ' (placeholder ID)'); return; }
+        out.push('PLACEHOLDER ' + e + ' (cleared on every record)');
+        var p = new GlideRecord('sys_user');
+        p.addQuery('u_employee_id', e);
+        p.query();
+        while (p.next()) {
+            var res = clear(p.getUniqueValue(), e, false);
+            if (res.indexOf('SKIP') < 0) t.placeholders++;
+            out.push('    CLEAR ' + (p.getValue('active') == '1' ? 'ACTIVE   ' : 'inactive ') + (p.getValue('user_name') || '(empty)') + ' | ' +
+                p.getValue('name') + ' | ' + p.getUniqueValue() + res);
+        }
+        return;
+    }
     var recs = [], bad = '';
     var u = new GlideRecord('sys_user');
     u.addQuery('u_employee_id', e);
@@ -50,21 +75,15 @@ emps.forEach(function (e) {
     for (var i = 1; i < recs.length; i++) {
         var r = recs[i];
         var line = '    CLEAR ' + r.uid + ' | ' + r.name + ' | last login=' + r.loginD + ' | ' + r.id;
-        if (execute) {
-            var g = new GlideRecord('sys_user');
-            if (g.get(r.id) && g.getValue('active') != '1' && g.getValue('u_employee_id') == e) {
-                g.setValue('u_employee_id', '');
-                g.update();
-                restore.push(r.id + '=' + e);
-                t.cleared++;
-                line += ' | cleared';
-            } else line += ' | SKIP (changed since query)';
-        } else t.cleared++;
+        var res2 = clear(r.id, e, true);
+        if (res2.indexOf('SKIP') < 0) t.cleared++;
+        line += res2;
         out.push(line);
     }
 });
 
 out.push('\nSkipped (' + skipped.length + '): ' + skipped.join(', '));
-out.push('\nTotals: groups=' + t.groups + ', ' + (execute ? 'cleared=' : 'would clear=') + t.cleared);
+out.push('\nTotals: groups=' + t.groups + ', ' + (execute ? 'cleared=' : 'would clear=') + t.cleared +
+    ', placeholder IDs ' + (execute ? 'cleared=' : 'would clear=') + t.placeholders);
 if (execute) out.push('RESTORE (sys_id=Employee ID): ' + restore.join(','));
 for (var i = 0; i < out.length; i += 150) gs.info(out.slice(i, i + 150).join('\n'));
