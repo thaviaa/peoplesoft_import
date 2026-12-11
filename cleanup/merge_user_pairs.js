@@ -40,6 +40,14 @@ var PAIRS = [
     { name: 'Tyler Robinson',           a: 'd1405f4747af835050edcb94116d4351', b: 'd7d52c814701835050edcb94116d4398', keep: 'b', retire: 'deactivate' }
 ];
 
+// MOVE_ACCESS: move group memberships / direct roles to the kept account. Set false when the
+// retired account is an OLD inactive account (its access is stale; don't grant it to the active one).
+var MOVE_ACCESS = true;
+// Activity/log tables: not re-pointed (history of who clicked what stays on the old record).
+var NO_REPOINT = ['sys_ui_navigator_history', 'sys_ui_recent_selection', 'text_search', 'sys_push_request',
+    'ua_app_usage', 'ua_ct_usage', 'ua_sp_usage', 'sp_log', 'sys_search_event', 'sys_search_autocomplete_query_event',
+    'sys_query_string_log', 'sys_user_login_history', 'sys_user_role_history', 'sys_user_presence', 'cxs_relevant_doc', 'kb_use'];
+
 var SKIP_TABLES = ['sys_audit', 'sys_history_line', 'sys_history_set', 'syslog', 'sys_email',
     'sys_journal_field', 'sys_attachment', 'sys_user_preference', 'sys_user_session',
     'sys_rollback_sequence', 'sys_import_set_row', 'sys_update_xml', 'sys_cache_flush'];
@@ -138,6 +146,9 @@ function merge(oldId, newId) {
     refFields.forEach(function (fd) {
         var isOwned = OWNED_TABLES.indexOf(fd.t) > -1;
         if (touched && !isOwned && touched.indexOf(fd.t + '.' + fd.f) < 0) return;
+        if (!isOwned && NO_REPOINT.indexOf(fd.t) > -1) return;
+        var isAccess = (fd.t === 'sys_user_grmember' || fd.t === 'sys_user_has_role') && fd.f === 'user';
+        if (isAccess && !MOVE_ACCESS) return;
         var gr = new GlideRecord(fd.t);
         gr.addQuery(fd.f, oldId);
         gr.query();
@@ -207,6 +218,9 @@ PAIRS.forEach(function (p, i) {
                 else {
                     r.setValue('active', false);
                     r.setValue('locked_out', true);
+                    // same Employee ID on the retired account: clear it so the PeopleSoft import
+                    // and duplicate reports only see the kept account
+                    if (r.getValue('u_employee_id') && r.getValue('u_employee_id') == keep.getValue('u_employee_id')) r.setValue('u_employee_id', '');
                     r.update();
                     totals.deactivated++;
                     lines.push('   MERGED: kept ' + keep.getValue('user_name') + ', deactivated ' + old.getValue('user_name') + ' (ask Identity to disable it in Entra)');
