@@ -82,6 +82,12 @@ Merged 13 confirmed duplicate pairs in prod (12/11, cleanup/merge_user_pairs.js;
     Eric.Waldron2, Jass.Gaddy, Kandi.Peterson (kept Danielle.Peterson), Lacanya.Gangadi, Lissette.Ordonez2, Miriam.DeGodoyWarfield2, 137890@mecktech.onmicrosoft.com.
   Identity to disable those 10 in Entra. HOLD Nicholas Parker: only the PS-created record has signed in; Identity to fix Entra UPN (Nicholas.Parker0229@mecktech.onmicrosoft.com) first.
   Candi Harper: LibraryEmployees_ALL membership moved to Candi.Harper; remove if not wanted.
+Active users with empty User ID in prod (12/11, diagnostics/blank_userid_active_report.js): 171.
+  21 PS copies kept by cleanup (Employee ID, 1-69 refs; 4 share a name with a different person).
+  149 created in one batch 2025-11-26 10:29:41-52 under Apichai's account: an import's assigned_to reference created users
+    when no match was found; names mangled ("AlbertMc McClure", "StephaniePmith Smith"); ~60 SAM installs + 1 asset/CI each.
+  1 manual (Scott Cato, by Rekha Dantala 7/7/2026, managed_by on assets/POs).
+  Next: diagnostics/match_blank_userid_users.js finds the real user and prints PAIRS for merge_user_pairs.js.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
 ## Open items
