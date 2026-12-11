@@ -68,6 +68,15 @@ Committed to Test (12/10): Script Include OK (active), Report Source OK; script 
 ## Prod (mecknc)
 Cleanup job created 12/10 13:23 with servicenow/create_prod_cleanup_job.js: "1 - 269768 - PS blank User ID cleanup (one-time)" (fcb49ec6c3415b10828b8dd9d0013128), runs once 12/10 21:00, System Administrator, execute, MAX_USERS=0; all 3 MANUAL_MAP pairs valid in prod; captured in Default. First fixed import: 12/11 01:00 (MECK Employee Location Update). Next morning: runbook steps 15-20.
 Cleanup RAN in prod (checked 12/11 09:19, diagnostics/check_cleanup_job.js): finished 12/10 22:12:25. 3,173 PS copies = 107 matched + 0 conflict + 3,044 no references + 22 kept for review. sys_user deleted 3,151 (= 107 + 3,044). Blank User ID now 22 (Test: 21). No errors; trigger consumed (run once). confirm_root_cause.js after cleanup (12/11): Employee IDs on 2+ users 144 (Entra-side; Test 141), blank User ID 22, active users with no EMPLID 882. First fixed import in prod (12/11 01:00, ISET0062867-0062876, validate_import_run.js): 29,142 rows / 9,714 EMPLIDs (x3 feed), 0 inserted, 0 errors, 25 updated, 29,117 ignored; 3,023 employees skipped (no matching user); no users created by the import (4 by AzureAdmin = Entra provisioning); no User ID/Email changes; Scott Newell (108673) one record, correct. Remaining: Transform History errors check, deactivate cleanup job, ADO update, close change.
+Duplicate names report in prod (12/11, diagnostics/duplicate_names_report.js): 420 names on 2+ users (858 records).
+  A 8 names: 5 PS copies kept (different person: Diana Carter, Donald Smith, Emily Cook, Leslie Johnson, Nicole Johnson);
+    3 blank-User-ID records with no EMPLID created manually 11/26/2025 (Kathy Pond, Marvin Stroud, Tommy Simmons), not PS copies.
+  B 135 names / 281 records share EMPLID or email (16 with 2+ active). 84 User IDs across the report are GUID-prefixed (Entra deleted/renamed accounts).
+  C 77 names different people. D 200 names: mostly an old inactive account without EMPLID + newer "2"/"1" account; also P. admin accounts, vendors.
+  FINDING: old transform also created users WITH a User ID (PS email -> user_name) when PS email didn't match Entra (name changes), created by admin ~01:00, email blank:
+    Corinna.Arment (125162), Nicholas.Parker (126486), Sherrill.Butler (131219), Starasia.Daniels (137535) - all active; cbuchanan@cmlibrary.org (105995, inactive).
+    Not targeted by the cleanup (has User ID). Ours to merge into the Entra user, not Identity's. Fix prevents new ones (no u_emailid->user_name map, update-only).
+  Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
