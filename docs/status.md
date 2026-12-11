@@ -88,6 +88,10 @@ Active users with empty User ID in prod (12/11, diagnostics/blank_userid_active_
     when no match was found; names mangled ("AlbertMc McClure", "StephaniePmith Smith"); ~60 SAM installs + 1 asset/CI each.
   1 manual (Scott Cato, by Rekha Dantala 7/7/2026, managed_by on assets/POs).
   Next: diagnostics/match_blank_userid_users.js finds the real user and prints PAIRS for merge_user_pairs.js.
+  Match result (12/11): AUTO 141 (matched on User ID local part / cleaned name), AMBIGUOUS 5 (resolved by hand: Calvin.Johnson2,
+    DanielleM.Jones, Jennifer.Williams1, Kimberly.Scott2, Michael.Barbour2), REVIEW 6 (PS copies, different EMPLID: different people, keep),
+    NONE 19 (15 PS copies with no Entra account: keep; Jannicia Austin, Mariza Rivera, Tv Washington, osucha: manual lookup).
+  cleanup/merge_import_created_users.js: 146 pairs, delete the fake record, keep the real user. merge() now only touches fields that reference the old record.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
 ## Open items

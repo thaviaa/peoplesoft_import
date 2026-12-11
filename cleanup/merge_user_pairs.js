@@ -133,12 +133,16 @@ function moveMembership(gr, table, keyField, newId) {
 }
 
 function merge(oldId, newId) {
+    // only the fields that actually reference oldId (from the counts), plus owned tables
+    var touched = REFS[oldId] ? Object.keys(REFS[oldId].byTable) : null;
     refFields.forEach(function (fd) {
+        var isOwned = OWNED_TABLES.indexOf(fd.t) > -1;
+        if (touched && !isOwned && touched.indexOf(fd.t + '.' + fd.f) < 0) return;
         var gr = new GlideRecord(fd.t);
         gr.addQuery(fd.f, oldId);
         gr.query();
         while (gr.next()) {
-            if (OWNED_TABLES.indexOf(fd.t) > -1) { gr.deleteRecord(); continue; }
+            if (isOwned) { gr.deleteRecord(); continue; }
             if (fd.t === 'sys_user_grmember' && fd.f === 'user') { moveMembership(gr, 'sys_user_grmember', 'group', newId); totals.groups++; }
             else if (fd.t === 'sys_user_has_role' && fd.f === 'user') {
                 if (gr.getValue('inherited') == '1') continue;
