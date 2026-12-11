@@ -24,21 +24,21 @@ var SAMPLE_REFS = 8;      // reference tables to show per record in the report
 var PAIRS = [
     // PeopleSoft-created (created by admin ~01:00, no email): keep the Entra record (b), delete a
     { name: 'Corinna Nikodem',  a: '5a843bcec3764710828b8dd9d0013195', b: 'c8ff0e309733995030aab2a3f153afeb', keep: 'b', retire: 'delete' },
-    { name: 'Nicholas Parker',  a: '0a7b1344c3b50b10828b8dd9d0013164', b: '523ee77fc3ed4710828b8dd9d001315a', keep: 'b', retire: 'delete' },
+    { name: 'Nicholas Parker',  a: '0a7b1344c3b50b10828b8dd9d0013164', b: '523ee77fc3ed4710828b8dd9d001315a', keep: '', retire: 'delete' },   // HOLD: only the PeopleSoft record has ever signed in (7/25/2026); Entra UPN is Nicholas.Parker0229@mecktech.onmicrosoft.com. Identity to fix the UPN first
     { name: 'Sherrill Baucom',  a: '8e61bada938b8b500aae32d51bba10e0', b: '4ef19e309773995030aab2a3f153af1f', keep: 'b', retire: 'delete' },
     { name: 'Starasia Daniels', a: 'ec71361e938b8b500aae32d51bba1084', b: 'f19c3ac647637e1050edcb94116d430a', keep: 'b', retire: 'delete' },
 
-    // Entra-provisioned duplicates: survivor to be confirmed with the Identity team
-    { name: 'Amore Mccullough',         a: 'e38edf20970b251008747da71153afec', b: 'e3eed69f972df110cc467d021153af48', keep: '', retire: 'deactivate' },
-    { name: 'Candi Harper',             a: '021384f9938c93100aae32d51bba10f3', b: 'd240daf09733995030aab2a3f153af2c', keep: '', retire: 'deactivate' },
-    { name: 'Emmanuel Burford',         a: '2661193947a412d050edcb94116d4385', b: '8a56ae6b930b5a1045f3b1266aba10e6', keep: '', retire: 'deactivate' },
-    { name: 'Eric Waldron',             a: 'a7e9a1bc978ea95064a937671153afe0', b: 'e0e900c093d096100aae32d51bba10b6', keep: '', retire: 'deactivate' },
-    { name: 'Jasmine Gaddy',            a: '0acb633597f93150cc467d021153af47', b: '9b91d2bc9733995030aab2a3f153af20', keep: '', retire: 'deactivate' },
-    { name: 'Kandi Peterson',           a: '24059f7947731a1050edcb94116d4309', b: '2df57f14c3667294828b8dd9d00131c7', keep: '', retire: 'deactivate' },
-    { name: 'Lavanya Gangadi',          a: '1827c0209789c21064a937671153af27', b: 'a0d63b699701a19030aab2a3f153af43', keep: '', retire: 'deactivate' },
-    { name: 'Lissette Ordonez',         a: '701aadbc978ea95064a937671153af64', b: 'd695e49d9791bd9030aab2a3f153af69', keep: '', retire: 'deactivate' },
-    { name: 'Miriam De Godoy Warfield', a: 'd63ea480478d66d050edcb94116d433d', b: 'd688946d4758c35450edcb94116d4356', keep: '', retire: 'deactivate' },
-    { name: 'Tyler Robinson',           a: 'd1405f4747af835050edcb94116d4351', b: 'd7d52c814701835050edcb94116d4398', keep: '', retire: 'deactivate' }
+    // Entra-provisioned duplicates: survivor chosen from the 12/11 report (login, references, groups)
+    { name: 'Amore Mccullough',         a: 'e38edf20970b251008747da71153afec', b: 'e3eed69f972df110cc467d021153af48', keep: 'a', retire: 'deactivate' },
+    { name: 'Candi Harper',             a: '021384f9938c93100aae32d51bba10f3', b: 'd240daf09733995030aab2a3f153af2c', keep: 'b', retire: 'deactivate' },   // a = library account with personal email as User ID
+    { name: 'Emmanuel Burford',         a: '2661193947a412d050edcb94116d4385', b: '8a56ae6b930b5a1045f3b1266aba10e6', keep: 'a', retire: 'deactivate' },   // b = typo account
+    { name: 'Eric Waldron',             a: 'a7e9a1bc978ea95064a937671153afe0', b: 'e0e900c093d096100aae32d51bba10b6', keep: 'a', retire: 'deactivate' },
+    { name: 'Jasmine Gaddy',            a: '0acb633597f93150cc467d021153af47', b: '9b91d2bc9733995030aab2a3f153af20', keep: 'a', retire: 'deactivate' },
+    { name: 'Kandi Peterson',           a: '24059f7947731a1050edcb94116d4309', b: '2df57f14c3667294828b8dd9d00131c7', keep: 'a', retire: 'deactivate' },   // a = more recent login; confirm primary UPN with Identity
+    { name: 'Lavanya Gangadi',          a: '1827c0209789c21064a937671153af27', b: 'a0d63b699701a19030aab2a3f153af43', keep: 'b', retire: 'deactivate' },   // a = typo account
+    { name: 'Lissette Ordonez',         a: '701aadbc978ea95064a937671153af64', b: 'd695e49d9791bd9030aab2a3f153af69', keep: 'a', retire: 'deactivate' },
+    { name: 'Miriam De Godoy Warfield', a: 'd63ea480478d66d050edcb94116d433d', b: 'd688946d4758c35450edcb94116d4356', keep: 'a', retire: 'deactivate' },
+    { name: 'Tyler Robinson',           a: 'd1405f4747af835050edcb94116d4351', b: 'd7d52c814701835050edcb94116d4398', keep: 'b', retire: 'deactivate' }
 ];
 
 var SKIP_TABLES = ['sys_audit', 'sys_history_line', 'sys_history_set', 'syslog', 'sys_email',
