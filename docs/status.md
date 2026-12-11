@@ -67,6 +67,7 @@ Committed to Test (12/10): Script Include OK (active), Report Source OK; script 
 
 ## Prod (mecknc)
 Cleanup job created 12/10 13:23 with servicenow/create_prod_cleanup_job.js: "1 - 269768 - PS blank User ID cleanup (one-time)" (fcb49ec6c3415b10828b8dd9d0013128), runs once 12/10 21:00, System Administrator, execute, MAX_USERS=0; all 3 MANUAL_MAP pairs valid in prod; captured in Default. First fixed import: 12/11 01:00 (MECK Employee Location Update). Next morning: runbook steps 15-20.
+Cleanup RAN in prod (checked 12/11 09:19, diagnostics/check_cleanup_job.js): finished 12/10 22:12:25. 3,173 PS copies = 107 matched + 0 conflict + 3,044 no references + 22 kept for review. sys_user deleted 3,151 (= 107 + 3,044). Blank User ID now 22 (Test: 21). No errors; trigger consumed (run once). Remaining: confirm_root_cause.js, validate_import_run.js on the 12/11 01:00 import, deactivate job, ADO update.
 
 ## Open items
 1. ~~Delete stray transform script `e3ef5094…`~~ — **done** (DELETE captured in update set, reviewed 2026-10-28).
