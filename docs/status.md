@@ -96,6 +96,11 @@ Active users with empty User ID in prod (12/11, diagnostics/blank_userid_active_
     harmless: one run merged 103 / 5,690 refs, the other the remaining 43). Verified (diagnostics/verify_import_merge.js): 146/146, 0 fake records left,
     0 real users missing, 0 references to fakes. Active users with empty User ID: 171 -> 25 (21 PS copies kept + Jannicia Austin, Mariza Rivera,
     Tv Washington, osucha for manual lookup). Duane Shepherd received ITS Security - Operations Center via merge (confirm).
+Same Employee ID merge in prod (12/11 ~11:05, batch 3, cleanup/merge_same_emplid.js as System Administrator via servicenow/create_merge_job_same_emplid.js):
+  merged=81, skipped=0, refs re-pointed=2,861, groups/roles moved=0 (MOVE_ACCESS=false), deleted=3 (PS-created Niya.Allen, Lillian.Nakandi,
+  Rosalba.FalconSarmieto), deactivated=78 (old inactive accounts, Employee ID cleared). Held for Identity (same EMPLID, different people?):
+  101785 Englehart/McCleave, 133894 Lipian/Cortez, 138702 Reese/Jaries Thomas, 128645 Benedict/Joseph Miapeh, 133336 Pratt/Brian Mcilwain,
+  137125 Manuel/Alex Campos. MULTI_ACTIVE left: Octavia Moore, Delilah Montalvo (Identity), Nicholas Parker (hold), manual n/a records.
   Root cause to fix: the asset import run 2025-11-26 10:29 has assigned_to choice action = create; set to ignore/reject.
   Manual non-Entra records now duplicated by Entra accounts: ebonee.bailey, robert.ridout (both active), chiana.grant, Peter Luzanov, Luno Blanco, sheila.hamilton.
 
